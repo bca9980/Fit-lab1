@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIT Lab - BCA</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fc;
+  color: #172b4d;
+}
+header {
+  background: #102b50;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+header h1 { margin: 0; }
+nav {
+  background: #19477b;
+  padding: 14px;
+  text-align: center;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+}
+.hero {
+  text-align: center;
+  padding: 45px 15px;
+}
+.hero h2 { font-size: 30px; }
+input {
+  width: 90%;
+  max-width: 500px;
+  padding: 14px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  font-size: 16px;
+}
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000012;
+}
+.card h3 { color: #1761a0; }
+button {
+  background: #1761a0;
+  color: white;
+  border: 0;
+  padding: 11px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+details {
+  margin-top: 12px;
+  background: #eef4fb;
+  padding: 12px;
+  border-radius: 8px;
+}
+footer {
+  text-align: center;
+  background: #102b50;
+  color: white;
+  padding: 20px;
+  margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>FIT LAB</h1>
+<p>Fundamentals of Information Technology</p>
+<p>BCA Practical Record</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#practicals">Practicals</a>
+<a href="#about">About</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>Welcome to FIT Lab</h2>
+<p>Learn MS Word, Excel and PowerPoint practicals.</p>
+<input type="text" id="search"
+placeholder="Search your practical..."
+onkeyup="searchPractical()">
+</section>
+
+<section class="container" id="practicals">
+<h2>Our Practical Programs</h2>
+<div class="grid" id="programs">
+
+<div class="card">
+<h3>MS Excel</h3>
+<p>Practical programs 1, 2, 4 and 5</p>
+<details>
+<summary>View practicals</summary>
+<p>Program 1</p>
+<p>Program 2</p>
+<p>Program 4</p>
+<p>Program 5</p>
+</details>
+</div>
+
+<div class="card">
+<h3>MS Word</h3>
+<p>Practical programs 1, 2, 3 and 5</p>
+<details>
+<summary>View practicals</summary>
+<p>Program 1</p>
+<p>Program 2</p>
+<p>Program 3</p>
+<p>Program 5</p>
+</details>
+</div>
+
+<div class="card">
+<h3>MS PowerPoint</h3>
+<p>Practical programs 6 and 8</p>
+<details>
+<summary>View practicals</summary>
+<p>Program 6</p>
+<p>Program 8</p>
+</details>
+</div>
+
+</div>
+</section>
+
+<section class="container" id="about">
+<h2>About FIT Lab</h2>
+<p>This website provides BCA students with
+Fundamentals of Information Technology
+practical records and learning resources.</p>
+</section>
+
+<footer>
+<p>© 2026 FIT Lab | BCA Practical Website</p>
+</footer>
+
+<script>
+function searchPractical() {
+  let value = document.getElementById("search")
+    .value.toLowerCase();
+
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    card.style.display =
+      card.innerText.toLowerCase().includes(value)
+      ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
