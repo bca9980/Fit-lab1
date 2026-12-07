@@ -1,176 +1,152 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FIT Lab - BCA</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f7fc;
-  color: #172b4d;
-}
-header {
-  background: #102b50;
-  color: white;
-  padding: 25px 15px;
-  text-align: center;
-}
-header h1 { margin: 0; }
-nav {
-  background: #19477b;
-  padding: 14px;
-  text-align: center;
-}
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 10px;
-}
-.hero {
-  text-align: center;
-  padding: 45px 15px;
-}
-.hero h2 { font-size: 30px; }
-input {
-  width: 90%;
-  max-width: 500px;
-  padding: 14px;
-  border: 1px solid #bbb;
-  border-radius: 8px;
-  font-size: 16px;
-}
-.container {
-  max-width: 1000px;
-  margin: auto;
-  padding: 20px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 18px;
-}
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px #00000012;
-}
-.card h3 { color: #1761a0; }
-button {
-  background: #1761a0;
-  color: white;
-  border: 0;
-  padding: 11px 18px;
-  border-radius: 7px;
-  cursor: pointer;
-}
-details {
-  margin-top: 12px;
-  background: #eef4fb;
-  padding: 12px;
-  border-radius: 8px;
-}
-footer {
-  text-align: center;
-  background: #102b50;
-  color: white;
-  padding: 20px;
-  margin-top: 40px;
-}
-</style>
-</head>
-<body>
-
-<header>
-<h1>FIT LAB</h1>
-<p>Fundamentals of Information Technology</p>
-<p>BCA Practical Record</p>
-</header>
-
-<nav>
-<a href="#home">Home</a>
-<a href="#practicals">Practicals</a>
-<a href="#about">About</a>
-</nav>
-
-<section class="hero" id="home">
-<h2>Welcome to FIT Lab</h2>
-<p>Learn MS Word, Excel and PowerPoint practicals.</p>
-<input type="text" id="search"
-placeholder="Search your practical..."
-onkeyup="searchPractical()">
-</section>
-
-<section class="container" id="practicals">
-<h2>Our Practical Programs</h2>
 <div class="grid" id="programs">
 
 <div class="card">
-<h3>MS Excel</h3>
-<p>Practical programs 1, 2, 4 and 5</p>
+<h3>Program 1 – Student Information</h3>
 <details>
-<summary>View practicals</summary>
-<p>Program 1</p>
-<p>Program 2</p>
-<p>Program 4</p>
-<p>Program 5</p>
+<summary>View Program, Steps and Output</summary>
+<h4>Aim</h4>
+<p>Create student information for 10 students and calculate total, average and grade.</p>
+<h4>Formulas</h4>
+<pre>
+Total = SUM(D2:F2)
+Average = G2/3
+Grade = IF(OR(D2<35,E2<35,F2<35),"Fail",
+IF(H2>80,"Distinction",
+IF(H2>70,"First Class",
+IF(H2>60,"Second Class","Pass"))))
+</pre>
+<h4>Procedure</h4>
+<ol>
+<li>Enter roll number, name, class and three subject marks.</li>
+<li>Calculate total marks using SUM.</li>
+<li>Calculate average marks.</li>
+<li>Find grades using IF formula.</li>
+<li>Sort the records by grade and average.</li>
+<li>Insert a column chart.</li>
+</ol>
+<h4>Output</h4>
+<table border="1">
+<tr><th>Name</th><th>Total</th><th>Average</th><th>Grade</th></tr>
+<tr><td>Aarav</td><td>265</td><td>88.33</td><td>Distinction</td></tr>
+<tr><td>Diya</td><td>211</td><td>70.33</td><td>First Class</td></tr>
+<tr><td>Rahul</td><td>200</td><td>66.67</td><td>Second Class</td></tr>
+<tr><td>Sneha</td><td>165</td><td>55</td><td>Pass</td></tr>
+<tr><td>Nithish</td><td>105</td><td>35</td><td>Fail</td></tr>
+</table>
 </details>
 </div>
 
 <div class="card">
-<h3>MS Word</h3>
-<p>Practical programs 1, 2, 3 and 5</p>
+<h3>Program 2 – Employee Salary</h3>
 <details>
-<summary>View practicals</summary>
-<p>Program 1</p>
-<p>Program 2</p>
-<p>Program 3</p>
-<p>Program 5</p>
+<summary>View Program, Steps and Output</summary>
+<h4>Aim</h4>
+<p>Calculate employee salary, DA, HRA, gross pay, income tax, PF and net pay.</p>
+<h4>Formulas</h4>
+<pre>
+DA = Basic Pay*10%
+HRA = IF(F2<2500,F2*10%,F2*25%)
+Gross = F2+G2+H2
+PF = F2*12%
+Tax = IF(I2<10000,100,200)
+Net Pay = I2-J2-K2
+</pre>
+<h4>Procedure</h4>
+<ol>
+<li>Enter employee details.</li>
+<li>Calculate DA and HRA.</li>
+<li>Calculate gross pay.</li>
+<li>Calculate provident fund and income tax.</li>
+<li>Calculate net pay.</li>
+<li>Create a Pivot Table showing employees in each department.</li>
+<li>Prepare three individual payslips.</li>
+</ol>
+<h4>Output</h4>
+<table border="1">
+<tr><th>Employee</th><th>Gross</th><th>PF</th><th>Tax</th><th>Net Pay</th></tr>
+<tr><td>Aman</td><td>4050</td><td>360</td><td>100</td><td>3590</td></tr>
+<tr><td>Priya</td><td>6075</td><td>540</td><td>100</td><td>5435</td></tr>
+<tr><td>Rahul</td><td>27000</td><td>2400</td><td>200</td><td>24400</td></tr>
+</table>
 </details>
 </div>
 
 <div class="card">
-<h3>MS PowerPoint</h3>
-<p>Practical programs 6 and 8</p>
+<h3>Program 4 – Sales Commission</h3>
 <details>
-<summary>View practicals</summary>
-<p>Program 6</p>
-<p>Program 8</p>
+<summary>View Program, Steps and Output</summary>
+<h4>Aim</h4>
+<p>Calculate sales commission according to different zones and use advanced filtering.</p>
+<h4>Commission Rates</h4>
+<p>South: 10% | North: 12.5% | East: 14% | West: 13%</p>
+<h4>Formulas</h4>
+<pre>
+Total Sales = E2*F2
+
+Commission =
+IF(B2="South",G2*10%,
+IF(B2="North",G2*12.5%,
+IF(B2="East",G2*14%,
+IF(B2="West",G2*13%,0))))
+</pre>
+<h4>Procedure</h4>
+<ol>
+<li>Create the zone commission table.</li>
+<li>Enter salesman details and sales information.</li>
+<li>Calculate total sales.</li>
+<li>Calculate commission.</li>
+<li>Filter records by individual zones.</li>
+<li>Show East and West records.</li>
+<li>Filter items sold more than 50 units in South and North.</li>
+</ol>
+<h4>Output</h4>
+<table border="1">
+<tr><th>Name</th><th>Zone</th><th>Sales</th><th>Commission</th></tr>
+<tr><td>Adith</td><td>East</td><td>160000</td><td>22400</td></tr>
+<tr><td>Anugrah</td><td>North</td><td>4000</td><td>500</td></tr>
+<tr><td>Bhavani</td><td>South</td><td>280000</td><td>28000</td></tr>
+<tr><td>Justin</td><td>West</td><td>165000</td><td>21450</td></tr>
+</table>
+</details>
+</div>
+
+<div class="card">
+<h3>Program 5 – Customer Details</h3>
+<details>
+<summary>View Program, Steps and Output</summary>
+<h4>Aim</h4>
+<p>Create customer details and calculate total price, discount and final price.</p>
+<h4>Formulas</h4>
+<pre>
+Total Price = D2*E2
+
+Discount =
+IF(F2>1000,200,
+IF(F2>500,100,50))
+
+Final Price = F2-G2
+</pre>
+<h4>Procedure</h4>
+<ol>
+<li>Enter customer ID, name, product and price.</li>
+<li>Calculate total price.</li>
+<li>Calculate discount.</li>
+<li>Calculate final price.</li>
+<li>Sort customer names alphabetically.</li>
+<li>Filter final prices above 1000.</li>
+<li>Sort final prices in ascending order.</li>
+</ol>
+<h4>Output</h4>
+<table border="1">
+<tr><th>Customer</th><th>Product</th><th>Total</th><th>Discount</th><th>Final</th></tr>
+<tr><td>Ammu</td><td>Phone</td><td>100000</td><td>200</td><td>99800</td></tr>
+<tr><td>Appu</td><td>Laptop</td><td>750000</td><td>200</td><td>749800</td></tr>
+<tr><td>Unni</td><td>TV</td><td>315000</td><td>200</td><td>314800</td></tr>
+<tr><td>Kannan</td><td>Fan</td><td>50000</td><td>200</td><td>49800</td></tr>
+</table>
 </details>
 </div>
 
 </div>
-</section>
-
-<section class="container" id="about">
-<h2>About FIT Lab</h2>
-<p>This website provides BCA students with
-Fundamentals of Information Technology
-practical records and learning resources.</p>
-</section>
-
-<footer>
-<p>© 2026 FIT Lab | BCA Practical Website</p>
-</footer>
-
-<script>
-function searchPractical() {
-  let value = document.getElementById("search")
-    .value.toLowerCase();
-
-  let cards = document.querySelectorAll(".card");
-
-  cards.forEach(card => {
-    card.style.display =
-      card.innerText.toLowerCase().includes(value)
-      ? "block" : "none";
-  });
-}
-</script>
-
-</body>
-</html>
+  
